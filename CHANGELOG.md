@@ -13,6 +13,7 @@ All notable changes to `spreadsheet-peek` are documented here. This project foll
 - Added messy workbook rendering checks to `benchmarks/verify_claims.py`.
 
 ### Changed
+- Migrated the MCP app server to the stable MCP 2.0 server package and `2026-07-28` protocol, preserving the viewer resource, tool metadata, legacy `ui/resourceUri` compatibility, and stdio fallback for older clients.
 
 - README, benchmark docs, and the technical deep dive now cite the messy workbook evidence: 5-row text export is 5.2x cheaper than box preview, and absolute savings grows from 644 tokens at 5 rows to 16,435 tokens at 200 rows.
 

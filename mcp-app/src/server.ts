@@ -2,16 +2,15 @@ import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
+import { McpServer, type CallToolResult } from "@modelcontextprotocol/server";
+import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import { z } from "zod/v4";
 
 import { loadWorkbookPreview, selectionToTsv } from "./workbook.js";
 import { APP_VERSION } from "./version.js";
 
 const APP_URI = "ui://spreadsheet-peek/viewer/index.html";
+const RESOURCE_MIME_TYPE = "text/html;profile=mcp-app";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const viewerHtmlPath = join(__dirname, "viewer", "index.html");
@@ -31,8 +30,7 @@ const server = new McpServer({
   version: APP_VERSION,
 });
 
-registerAppResource(
-  server,
+server.registerResource(
   "Spreadsheet Peek Viewer",
   APP_URI,
   {
@@ -66,14 +64,13 @@ registerAppResource(
   }),
 );
 
-registerAppTool(
-  server,
+server.registerTool(
   "preview_workbook",
   {
     title: "Preview Workbook",
     description:
       "Preview a local spreadsheet, Excel workbook, CSV, TSV, ODS, or sheet by file path; returns bounded structured workbook data and a readable table summary.",
-    inputSchema: previewInputSchema,
+    inputSchema: z.object(previewInputSchema),
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
@@ -85,19 +82,19 @@ registerAppTool(
         resourceUri: APP_URI,
         visibility: ["model", "app"],
       },
+      "ui/resourceUri": APP_URI,
     },
   },
   async (args) => previewResult(args),
 );
 
-registerAppTool(
-  server,
+server.registerTool(
   "open_workbook_viewer",
   {
     title: "Open Workbook Viewer",
     description:
       "Render a local spreadsheet, Excel workbook, CSV, TSV, ODS, or sheet inline from a file path using the Spreadsheet Peek grid viewer.",
-    inputSchema: previewInputSchema,
+    inputSchema: z.object(previewInputSchema),
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
@@ -109,6 +106,7 @@ registerAppTool(
         resourceUri: APP_URI,
         visibility: ["model"],
       },
+      "ui/resourceUri": APP_URI,
     },
   },
   async (args) => {
