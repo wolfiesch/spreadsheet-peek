@@ -174,10 +174,11 @@ resident memory cold**. Parsing is not the differentiator - the `wolfxl`
 subprocess parse inside the DOM path takes 33-41 ms median, so nearly all of the
 DOM cost is host transfer, HTML construction, and layout of 60k cells.
 
-Run-to-run spread is real. Repeated runs of this scenario on an otherwise busy
-machine put the cold ratio between 10.8x and 13.6x and the warm ratio between
-260x and 285x. Treat the order of magnitude as the finding, not the exact
-multiplier.
+Run-to-run spread is real. The second committed matched run
+([`viewer-2026-08-18T02-03-37.062Z`](evidence/viewer-2026-08-18T02-03-37.062Z),
+same source hashes) measured 11.5x cold and 285x warm, so the supported band is
+**10.8-11.5x cold** and **272-285x warm** at 10-11x less resident memory. Treat
+the order of magnitude as the finding, not a single multiplier.
 
 Beyond the DOM cap, `--viewers native` skips the browser side and measures the
 native viewer alone with the same manifest and freshness checks:
@@ -191,9 +192,10 @@ npm run benchmark:viewer -- --viewers native \
 
 Native-only scale check, same binary, 100,001 rows x 12 columns (1.2M cells) ·
 evidence
-[`benchmarks/evidence/viewer-2026-08-18T02-12-38.732Z/`](evidence/viewer-2026-08-18T02-12-38.732Z):
-cold 293.8 ms median wall clock (279 ms in-process, p95 314 ms) at 288 MB
-resident; warm reload 92.2 ms median (p95 116 ms) at 407 MB resident. The DOM
+[`viewer-2026-08-18T02-12-38.732Z`](evidence/viewer-2026-08-18T02-12-38.732Z) and
+[`viewer-2026-08-18T02-04-27.339Z`](evidence/viewer-2026-08-18T02-04-27.339Z):
+cold 293.8-300.5 ms median wall clock (279-290 ms in-process) at 288 MB
+resident; warm reload 90.0-92.2 ms median at 407 MB resident. The DOM
 path has no comparable number because `mcp-app/src/workbook.ts` caps previews at
 500 rows and 120 columns; that cap keeps the webview inside Chromium's memory
 budget, which is exactly the constraint the native viewer removes.

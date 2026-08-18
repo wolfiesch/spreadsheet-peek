@@ -1,0 +1,53 @@
+{
+  "runId": "2026-08-18T02-04-27.339Z",
+  "source": {
+    "native": {
+      "commit": "8d105aac9d99a05ad39e76427f583fb727f02531",
+      "componentSha256": "e4c6ccd0cca017c61ce8b1caa241ed224be0aeae7a248a700dd2c02255362129",
+      "root": "~/Projects/wolfxl-gpui-viewer-worktree"
+    }
+  },
+  "built": {
+    "native": {
+      "path": "~/.cache/cargo-target/release/wolfxl-view",
+      "sha256": "45456fd019db253ba0b095a4cd86fdbe3971c688d4f90d0e8e3ce23042f0aeff",
+      "mode": "release"
+    }
+  },
+  "fixture": {
+    "path": "benchmarks/results/viewer-2026-08-18T02-04-27.339Z/viewer-grid-100000x12.csv",
+    "sha256": "ec6520869edff64e6c8499aaf3f3653d84bab6f877480d716588ba8a9d8e7a73",
+    "regenerable": true
+  },
+  "iterations": {
+    "measuredCold": 3,
+    "discardedWarmups": 1,
+    "measuredWarm": 3
+  },
+  "timeout": {
+    "perRunMs": 60000,
+    "overallMs": 660000
+  },
+  "buildReuse": {
+    "reused": true,
+    "mechanism": "Benchmark consumes prebuilt artifacts after source-mtime freshness checks and records artifact hashes."
+  },
+  "cacheState": {
+    "nativeCold": "New native process per sample; OS file cache uncontrolled.",
+    "nativeWarm": "Same native process retained; workbook reopened and the scene rebuilt via Window::draw; OS cache warm."
+  },
+  "machine": {
+    "platform": "darwin",
+    "release": "25.2.0",
+    "cpu": "Apple M4 Pro",
+    "logicalCpuCount": 14,
+    "totalMemoryBytes": 25769803776,
+    "freeMemoryBytesAtStart": 164052992,
+    "node": "v26.7.0"
+  },
+  "artifactPaths": {
+    "manifest": "benchmarks/evidence/viewer-2026-08-18T02-04-27.339Z/manifest.json",
+    "raw": "benchmarks/evidence/viewer-2026-08-18T02-04-27.339Z/raw.json",
+    "summary": "benchmarks/evidence/viewer-2026-08-18T02-04-27.339Z/summary.json"
+  }
+}
