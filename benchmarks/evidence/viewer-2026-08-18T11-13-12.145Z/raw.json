@@ -1,0 +1,38 @@
+{
+  "runId": "2026-08-18T11-13-12.145Z",
+  "samples": {
+    "native": {
+      "cold": [
+        {
+          "elapsedMs": 338.9135839999999,
+          "processMs": 320.638667,
+          "memoryBytes": 286932992
+        },
+        {
+          "elapsedMs": 340.68733399999996,
+          "processMs": 309.517792,
+          "memoryBytes": 288899072
+        },
+        {
+          "elapsedMs": 345.46833300000003,
+          "processMs": 316.433083,
+          "memoryBytes": 288342016
+        }
+      ],
+      "warm": [
+        {
+          "elapsedMs": 117.388167,
+          "memoryBytes": 410140672
+        },
+        {
+          "elapsedMs": 95.581333,
+          "memoryBytes": 410140672
+        },
+        {
+          "elapsedMs": 95.033333,
+          "memoryBytes": 410140672
+        }
+      ]
+    }
+  }
+}

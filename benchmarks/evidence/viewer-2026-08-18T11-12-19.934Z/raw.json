@@ -1,0 +1,100 @@
+{
+  "runId": "2026-08-18T11-12-19.934Z",
+  "samples": {
+    "dom": {
+      "cold": [
+        {
+          "elapsedMs": 3029.769042,
+          "backendMs": 47.79662499999995,
+          "memoryBytes": 1164443648,
+          "heapBytes": 109000000
+        },
+        {
+          "elapsedMs": 2924.8058749999996,
+          "backendMs": 34.671875,
+          "memoryBytes": 1162215424,
+          "heapBytes": 116000000
+        },
+        {
+          "elapsedMs": 2992.036249999999,
+          "backendMs": 39.135291999999936,
+          "memoryBytes": 1193705472,
+          "heapBytes": 116000000
+        }
+      ],
+      "warm": [
+        {
+          "elapsedMs": 4186.456041999998,
+          "backendMs": 49.031582999999955,
+          "memoryBytes": 1137934336,
+          "heapBytes": 97400000
+        },
+        {
+          "elapsedMs": 3919.821541000001,
+          "backendMs": 33.626124999998865,
+          "memoryBytes": 1253539840,
+          "heapBytes": 97400000
+        },
+        {
+          "elapsedMs": 4755.267791000002,
+          "backendMs": 54.06666699999914,
+          "memoryBytes": 1949646848,
+          "heapBytes": 97400000
+        },
+        {
+          "elapsedMs": 4314.478958,
+          "backendMs": 60.581333000001905,
+          "memoryBytes": 1308524544,
+          "heapBytes": 97400000
+        },
+        {
+          "elapsedMs": 5093.718832999999,
+          "backendMs": 37.06900000000314,
+          "memoryBytes": 1572716544,
+          "heapBytes": 97400000
+        }
+      ]
+    },
+    "native": {
+      "cold": [
+        {
+          "elapsedMs": 570.083541999993,
+          "processMs": 337.336,
+          "memoryBytes": 114851840
+        },
+        {
+          "elapsedMs": 249.59887499999604,
+          "processMs": 226.017792,
+          "memoryBytes": 115130368
+        },
+        {
+          "elapsedMs": 240.38533300000563,
+          "processMs": 212.764208,
+          "memoryBytes": 113213440
+        }
+      ],
+      "warm": [
+        {
+          "elapsedMs": 15.689084,
+          "memoryBytes": 139264000
+        },
+        {
+          "elapsedMs": 14.805417,
+          "memoryBytes": 139264000
+        },
+        {
+          "elapsedMs": 14.818792,
+          "memoryBytes": 139264000
+        },
+        {
+          "elapsedMs": 14.553583,
+          "memoryBytes": 139264000
+        },
+        {
+          "elapsedMs": 14.5115,
+          "memoryBytes": 139264000
+        }
+      ]
+    }
+  }
+}

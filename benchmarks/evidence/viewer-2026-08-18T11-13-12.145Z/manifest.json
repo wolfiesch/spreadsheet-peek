@@ -1,0 +1,54 @@
+{
+  "runId": "2026-08-18T11-13-12.145Z",
+  "source": {
+    "native": {
+      "commit": "7f5e2e03d5dc81f9e90105937e298fe41cae6eff",
+      "componentSha256": "bb351b308aac13f4e45ef009681398038fc041662c9c808c42f347818db705e8",
+      "root": "~/Projects/wolfxl-view"
+    }
+  },
+  "built": {
+    "native": {
+      "path": "~/Projects/wolfxl-view/target/release/wolfxl-view",
+      "sha256": "3e354371b6b9d249b5504ce1e7936789376dec6f103edfb7603a21f077ff0664",
+      "mode": "release",
+      "version": "wolfxl-view 0.1.0+7f5e2e03d5dc"
+    }
+  },
+  "fixture": {
+    "path": "benchmarks/results/viewer-2026-08-18T11-13-12.145Z/viewer-grid-100000x12.csv",
+    "sha256": "ec6520869edff64e6c8499aaf3f3653d84bab6f877480d716588ba8a9d8e7a73",
+    "regenerable": true
+  },
+  "iterations": {
+    "measuredCold": 3,
+    "discardedWarmups": 1,
+    "measuredWarm": 3
+  },
+  "timeout": {
+    "perRunMs": 60000,
+    "overallMs": 660000
+  },
+  "buildReuse": {
+    "reused": true,
+    "mechanism": "Benchmark consumes prebuilt artifacts after source-mtime freshness checks, verifies the native binary's embedded clean Git commit against source.native.commit, and records artifact hashes."
+  },
+  "cacheState": {
+    "nativeCold": "New native process per sample; OS file cache uncontrolled.",
+    "nativeWarm": "Same native process retained; workbook reopened and the scene rebuilt via Window::draw; OS cache warm."
+  },
+  "machine": {
+    "platform": "darwin",
+    "release": "25.2.0",
+    "cpu": "Apple M4 Pro",
+    "logicalCpuCount": 14,
+    "totalMemoryBytes": 25769803776,
+    "freeMemoryBytesAtStart": 158859264,
+    "node": "v26.7.0"
+  },
+  "artifactPaths": {
+    "manifest": "benchmarks/evidence/viewer-2026-08-18T11-13-12.145Z/manifest.json",
+    "raw": "benchmarks/evidence/viewer-2026-08-18T11-13-12.145Z/raw.json",
+    "summary": "benchmarks/evidence/viewer-2026-08-18T11-13-12.145Z/summary.json"
+  }
+}

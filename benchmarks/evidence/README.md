@@ -32,8 +32,12 @@ Compare all four fields before treating two runs as the same build.
 | `viewer-2026-08-18T10-53-35.209Z` | matched, 501x120 | `a513311` / `7586e57` | Standalone OSS viewer; embedded native commit verified. |
 | `viewer-2026-08-18T10-54-38.743Z` | matched, 501x120 | `a513311` / `7586e57` | Same source and binary hashes; second run behind the quoted range. |
 | `viewer-2026-08-18T10-55-29.724Z` | native only, 100001x12 | `7586e57` | Standalone OSS scale run; embedded native commit verified. |
+| `viewer-2026-08-18T11-12-19.934Z` | matched, 501x120 | `32a80ee` / `7f5e2e0` | Published OSS source; complete source hash and embedded native commit verified. |
+| `viewer-2026-08-18T11-13-12.145Z` | native only, 100001x12 | `7f5e2e0` | Published OSS scale run; same verified binary. |
 
-The first four records are retained as historical prototype evidence but do not
-support claims about the OSS release. Current claims use only the final three
-runs. Their manifests record native version `0.1.0+7586e5792f06`, binary SHA-256
-`d1c3aebb…`, and component SHA-256 `2aa0891f…`.
+The first four records are retained as historical Commercial-workspace
+prototype evidence. The three `10-*` records measured the standalone crate
+before `build.rs` joined the component hash and are retained only as transition
+evidence. Current claims use the final two runs, whose manifests record native
+version `0.1.0+7f5e2e03d5dc`, binary SHA-256 `3e354371…`, and complete component
+SHA-256 `bb351b30…`.

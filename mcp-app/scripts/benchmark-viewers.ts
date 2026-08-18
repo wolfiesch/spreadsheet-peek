@@ -71,6 +71,7 @@ const nativeSourceFiles = await collectFiles([
   join(options.nativeSourceRoot, "src"),
   join(options.nativeSourceRoot, "Cargo.toml"),
   join(options.nativeSourceRoot, "Cargo.lock"),
+  join(options.nativeSourceRoot, "build.rs"),
 ]);
 if (runDom) await assertFresh(viewerHtmlPath, domSourceFiles, "production DOM viewer");
 await assertFresh(options.nativeBin, nativeSourceFiles, "release native viewer");

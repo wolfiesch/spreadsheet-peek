@@ -161,27 +161,22 @@ embedded clean Git commit does not match the recorded source commit.
 
 Last measured: 2026-08-18 · 501 rows x 120 columns (60,120 cells) · viewport
 1280x800 · Apple M4 Pro, macOS 25.2.0 · evidence
-[`viewer-2026-08-18T10-54-38.743Z`](evidence/viewer-2026-08-18T10-54-38.743Z)
-· sources `spreadsheet-peek a513311`, `wolfxl-view 7586e57`
+[`viewer-2026-08-18T11-12-19.934Z`](evidence/viewer-2026-08-18T11-12-19.934Z)
+· sources `spreadsheet-peek 32a80ee`, `wolfxl-view 7f5e2e0`
 
 | Viewer | Phase | Median ms | p95 ms | Process-tree RSS | Runs |
 |--------|-------|----------:|-------:|-----------------:|-----:|
-| DOM webview | cold | 2,925.5 | 2,931.5 | 1,168 MB | 3 |
-| DOM webview | warm | 4,604.4 | 5,692.1 | 1,389 MB | 5 |
-| Native GPUI | cold | 230.6 | 354.9 | 116 MB | 3 |
-| Native GPUI | warm | 13.8 | 14.5 | 137 MB | 5 |
+| DOM webview | cold | 2,992.0 | 3,029.8 | 1,164 MB | 3 |
+| DOM webview | warm | 4,314.5 | 5,093.7 | 1,309 MB | 5 |
+| Native GPUI | cold | 249.6 | 570.1 | 115 MB | 3 |
+| Native GPUI | warm | 14.8 | 15.7 | 139 MB | 5 |
 
-Ratios on this run: **12.7x faster cold**, **334x faster warm**, and **10.0x
+Ratios on this run: **12.0x faster cold**, **291x faster warm**, and **10.1x
 less resident memory cold**. Parsing is not the differentiator: the `wolfxl`
-subprocess parse inside the DOM path takes 35-43 ms median, so nearly all of the
-DOM cost is host transfer, HTML construction, and layout of 60k cells.
-
-Run-to-run spread is material. The preceding committed OSS run
-([`viewer-2026-08-18T10-53-35.209Z`](evidence/viewer-2026-08-18T10-53-35.209Z),
-same source and binary hashes) measured 17.3x cold and 453x warm. The observed
-band is therefore **12.7-17.3x cold** and **334-453x warm**, with 6.9-10.1x less
-resident memory cold. Treat the order of magnitude as the local finding, not a
-portable product-performance promise.
+subprocess parse inside the DOM path takes 39-49 ms median, so nearly all of the
+DOM cost is host transfer, HTML construction, and layout of 60k cells. Prior
+local runs vary materially, so treat the order of magnitude as the finding, not
+a portable product-performance promise.
 
 Beyond the DOM cap, `--viewers native` skips the browser side and measures the
 native viewer alone with the same manifest and freshness checks:
@@ -195,9 +190,9 @@ npm run benchmark:viewer -- --viewers native \
 
 Native-only scale check, same binary, 100,001 rows x 12 columns (1.2M cells) ·
 evidence
-[`viewer-2026-08-18T10-55-29.724Z`](evidence/viewer-2026-08-18T10-55-29.724Z):
-cold 291.0 ms median wall clock (279 ms in-process, p95 309 ms) at 288 MB
-resident; warm reload 88.1 ms median (p95 108 ms) at 409 MB resident. The DOM
+[`viewer-2026-08-18T11-13-12.145Z`](evidence/viewer-2026-08-18T11-13-12.145Z):
+cold 340.7 ms median wall clock (316 ms in-process, p95 345 ms) at 288 MB
+resident; warm reload 95.6 ms median (p95 117 ms) at 410 MB resident. The DOM
 path has no comparable number because `mcp-app/src/workbook.ts` caps previews at
 500 rows and 120 columns; that cap keeps the webview inside Chromium's memory
 budget, which is exactly the constraint the native viewer removes.
