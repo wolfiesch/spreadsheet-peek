@@ -1,7 +1,7 @@
 {
-  "runId": "2026-08-18T02-04-27.339Z",
+  "runId": "2026-08-18T02-12-38.732Z",
   "scenario": {
-    "fixture": "benchmarks/results/viewer-2026-08-18T02-04-27.339Z/viewer-grid-100000x12.csv",
+    "fixture": "benchmarks/results/viewer-2026-08-18T02-12-38.732Z/viewer-grid-100000x12.csv",
     "fixtureSha256": "ec6520869edff64e6c8499aaf3f3653d84bab6f877480d716588ba8a9d8e7a73",
     "sheet": "viewer-grid-100000x12",
     "rows": 100001,
@@ -30,27 +30,27 @@
       "cold": {
         "count": 3,
         "elapsedMs": {
-          "median": 300.54820900000004,
-          "p95": 305.80458299999987
+          "median": 293.7760420000001,
+          "p95": 314.017208
         },
         "processMs": {
-          "median": 289.644583,
-          "p95": 290.077292
+          "median": 279.377875,
+          "p95": 304.813791
         },
         "memoryBytes": {
-          "median": 288030720,
-          "p95": 288915456
+          "median": 287703040,
+          "p95": 287817728
         }
       },
       "warm": {
         "count": 3,
         "elapsedMs": {
-          "median": 89.98075,
-          "p95": 110.88995899999999
+          "median": 92.190375,
+          "p95": 115.552375
         },
         "memoryBytes": {
-          "median": 406880256,
-          "p95": 406880256
+          "median": 406929408,
+          "p95": 406929408
         }
       }
     }

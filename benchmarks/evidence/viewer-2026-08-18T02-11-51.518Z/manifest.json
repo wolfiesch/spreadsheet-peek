@@ -1,12 +1,12 @@
 {
-  "runId": "2026-08-18T02-03-37.062Z",
+  "runId": "2026-08-18T02-11-51.518Z",
   "source": {
     "dom": {
-      "commit": "32c9e6800afc27bdda93adcd9763c6e184356f8b",
+      "commit": "1df714c4daf8f50b648ca15b0201e3975d30ae70",
       "componentSha256": "564ebcd2fcdb3ba0eea5150c80021c38abd5db41ffcf3b87c8dc6e8ffb208a71"
     },
     "native": {
-      "commit": "8d105aac9d99a05ad39e76427f583fb727f02531",
+      "commit": "9a8d771ad3077620cda088ce605f17fb0fa89ca7",
       "componentSha256": "e4c6ccd0cca017c61ce8b1caa241ed224be0aeae7a248a700dd2c02255362129",
       "root": "~/Projects/wolfxl-gpui-viewer-worktree"
     }
@@ -24,7 +24,7 @@
     }
   },
   "fixture": {
-    "path": "benchmarks/results/viewer-2026-08-18T02-03-37.062Z/viewer-grid-500x120.csv",
+    "path": "benchmarks/results/viewer-2026-08-18T02-11-51.518Z/viewer-grid-500x120.csv",
     "sha256": "9bb5b6172e8cadf2269845955fc546334c3a2e2d5012c578b95e57b23cc6027d",
     "regenerable": true
   },
@@ -53,12 +53,12 @@
     "cpu": "Apple M4 Pro",
     "logicalCpuCount": 14,
     "totalMemoryBytes": 25769803776,
-    "freeMemoryBytesAtStart": 1596751872,
+    "freeMemoryBytesAtStart": 1584463872,
     "node": "v26.7.0"
   },
   "artifactPaths": {
-    "manifest": "benchmarks/evidence/viewer-2026-08-18T02-03-37.062Z/manifest.json",
-    "raw": "benchmarks/evidence/viewer-2026-08-18T02-03-37.062Z/raw.json",
-    "summary": "benchmarks/evidence/viewer-2026-08-18T02-03-37.062Z/summary.json"
+    "manifest": "benchmarks/evidence/viewer-2026-08-18T02-11-51.518Z/manifest.json",
+    "raw": "benchmarks/evidence/viewer-2026-08-18T02-11-51.518Z/raw.json",
+    "summary": "benchmarks/evidence/viewer-2026-08-18T02-11-51.518Z/summary.json"
   }
 }

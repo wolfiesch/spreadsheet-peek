@@ -15,5 +15,8 @@ counts in `summary.json`; `manifest.json` records the fixture hash so a
 regenerated file can be verified against the original.
 
 Regenerate a run with `npm run benchmark:viewer` from `mcp-app/`. A run refuses
-to measure a build artifact older than its source tree, so numbers here always
-correspond to the recorded commits.
+to measure a build artifact older than its source tree, and `manifest.json`
+records both the commit and a recursive content hash per side, so a run made
+from an uncommitted tree is still pinned to exact source bytes. Compare
+`source.*.componentSha256` across runs to confirm two measurements exercised the
+same code.
