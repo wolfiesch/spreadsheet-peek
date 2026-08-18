@@ -68,16 +68,9 @@ const domSourceFiles = await collectFiles([
   join(appRoot, "vite.config.ts"),
 ]);
 const nativeSourceFiles = await collectFiles([
+  join(options.nativeSourceRoot, "src"),
   join(options.nativeSourceRoot, "Cargo.toml"),
   join(options.nativeSourceRoot, "Cargo.lock"),
-  join(options.nativeSourceRoot, "crates", "wolfxl-view"),
-  join(options.nativeSourceRoot, "crates", "wolfxl-core"),
-  join(options.nativeSourceRoot, "crates", "wolfxl-reader"),
-  join(options.nativeSourceRoot, "crates", "wolfxl-rels"),
-  join(options.nativeSourceRoot, "crates", "wolfxl-formula"),
-  join(options.nativeSourceRoot, "crates", "wolfxl-biff12"),
-  join(options.nativeSourceRoot, "crates", "wolfxl-biff8"),
-  join(options.nativeSourceRoot, "crates", "wolfxl-cfb"),
 ]);
 if (runDom) await assertFresh(viewerHtmlPath, domSourceFiles, "production DOM viewer");
 await assertFresh(options.nativeBin, nativeSourceFiles, "release native viewer");
@@ -89,6 +82,7 @@ const domSourceHash = runDom ? await sha256Files(domSourceFiles, appRoot) : unde
 const nativeSourceHash = await sha256Files(nativeSourceFiles, options.nativeSourceRoot);
 const domCommit = await gitHead(repoRoot);
 const nativeCommit = await gitHead(options.nativeSourceRoot);
+const nativeVersion = await assertNativeBuildIdentity(options.nativeBin, nativeCommit);
 
 let httpServer: Server | undefined;
 let viewerUrl = "";
@@ -175,14 +169,20 @@ try {
     },
     built: {
       dom: runDom ? { path: relative(repoRoot, viewerHtmlPath), sha256: htmlHash, mode: "production" } : undefined,
-      native: { path: portablePath(options.nativeBin), sha256: nativeBinaryHash, mode: "release" },
+      native: {
+        path: portablePath(options.nativeBin),
+        sha256: nativeBinaryHash,
+        mode: "release",
+        version: nativeVersion,
+      },
     },
     fixture: { path: portablePath(fixturePath), sha256: fixtureHash, regenerable: true },
     iterations: { measuredCold: options.coldRuns, discardedWarmups: options.warmups, measuredWarm: options.warmRuns },
     timeout: { perRunMs: options.timeoutMs, overallMs: options.timeoutMs * (options.coldRuns + options.warmRuns + options.warmups + 4) },
     buildReuse: {
       reused: true,
-      mechanism: "Benchmark consumes prebuilt artifacts after source-mtime freshness checks and records artifact hashes.",
+      mechanism:
+        "Benchmark consumes prebuilt artifacts after source-mtime freshness checks, verifies the native binary's embedded clean Git commit against source.native.commit, and records artifact hashes.",
     },
     cacheState: {
       ...(runDom
@@ -664,6 +664,36 @@ async function gitHead(root: string): Promise<string> {
       else head.reject(new Error(`git rev-parse failed: ${stderr}`));
     });
   return head.promise;
+}
+
+async function assertNativeBuildIdentity(nativeBin: string, sourceCommit: string): Promise<string> {
+  const result = Promise.withResolvers<string>();
+  const process = spawn(nativeBin, ["--version"], { stdio: ["ignore", "pipe", "pipe"] });
+  let stdout = "";
+  let stderr = "";
+  process.stdout.setEncoding("utf8");
+  process.stderr.setEncoding("utf8");
+  process.stdout.on("data", (chunk: string) => {
+    stdout += chunk;
+  });
+  process.stderr.on("data", (chunk: string) => {
+    stderr += chunk;
+  });
+  process.once("exit", (code) => {
+    if (code !== 0) {
+      result.reject(new Error(`native viewer --version failed: ${stderr}`));
+      return;
+    }
+    result.resolve(stdout.trim());
+  });
+  const version = await result.promise;
+  const expected = sourceCommit.slice(0, 12);
+  if (version.includes("-dirty") || !version.endsWith(`+${expected}`)) {
+    throw new Error(
+      `native viewer build identity mismatch: expected clean commit ${expected}, received ${JSON.stringify(version)}`,
+    );
+  }
+  return version;
 }
 
 async function writeJson(path: string, value: unknown): Promise<void> {

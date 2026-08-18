@@ -1,0 +1,65 @@
+{
+  "runId": "2026-08-18T10-53-35.209Z",
+  "source": {
+    "dom": {
+      "commit": "a5133110ab9f7ff48a3bc963230abc1c4f8bb248",
+      "componentSha256": "564ebcd2fcdb3ba0eea5150c80021c38abd5db41ffcf3b87c8dc6e8ffb208a71"
+    },
+    "native": {
+      "commit": "7586e5792f06a98b695e0f5dfacf85feaac6e3d0",
+      "componentSha256": "2aa0891fbbf65c5d71f2487302f8d23b4a3dd9cde5d0249a3539b17586c04979",
+      "root": "~/Projects/wolfxl-view"
+    }
+  },
+  "built": {
+    "dom": {
+      "path": "mcp-app/dist/viewer/index.html",
+      "sha256": "24e98bebfb3dbc82eeef2df8c3be568a0dca0daed4491ec95fee7c78b81dc663",
+      "mode": "production"
+    },
+    "native": {
+      "path": "~/Projects/wolfxl-view/target/release/wolfxl-view",
+      "sha256": "d1c3aebb99aee3642c4fb826c1a8e1caa1548c3fe15d1d651560ec5f3a2afd0f",
+      "mode": "release",
+      "version": "wolfxl-view 0.1.0+7586e5792f06"
+    }
+  },
+  "fixture": {
+    "path": "benchmarks/results/viewer-2026-08-18T10-53-35.209Z/viewer-grid-500x120.csv",
+    "sha256": "9bb5b6172e8cadf2269845955fc546334c3a2e2d5012c578b95e57b23cc6027d",
+    "regenerable": true
+  },
+  "iterations": {
+    "measuredCold": 3,
+    "discardedWarmups": 2,
+    "measuredWarm": 5
+  },
+  "timeout": {
+    "perRunMs": 60000,
+    "overallMs": 840000
+  },
+  "buildReuse": {
+    "reused": true,
+    "mechanism": "Benchmark consumes prebuilt artifacts after source-mtime freshness checks, verifies the native binary's embedded clean Git commit against source.native.commit, and records artifact hashes."
+  },
+  "cacheState": {
+    "domCold": "New page and iframe in a retained Chromium process; OS file cache uncontrolled.",
+    "domWarm": "Same page, iframe, browser process, and OS cache retained; workbook subprocesses rerun.",
+    "nativeCold": "New native process per sample; OS file cache uncontrolled.",
+    "nativeWarm": "Same native process retained; workbook reopened and the scene rebuilt via Window::draw; OS cache warm."
+  },
+  "machine": {
+    "platform": "darwin",
+    "release": "25.2.0",
+    "cpu": "Apple M4 Pro",
+    "logicalCpuCount": 14,
+    "totalMemoryBytes": 25769803776,
+    "freeMemoryBytesAtStart": 765427712,
+    "node": "v26.7.0"
+  },
+  "artifactPaths": {
+    "manifest": "benchmarks/evidence/viewer-2026-08-18T10-53-35.209Z/manifest.json",
+    "raw": "benchmarks/evidence/viewer-2026-08-18T10-53-35.209Z/raw.json",
+    "summary": "benchmarks/evidence/viewer-2026-08-18T10-53-35.209Z/summary.json"
+  }
+}

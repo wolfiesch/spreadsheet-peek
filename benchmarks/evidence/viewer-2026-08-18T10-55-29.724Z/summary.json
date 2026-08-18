@@ -1,0 +1,59 @@
+{
+  "runId": "2026-08-18T10-55-29.724Z",
+  "scenario": {
+    "fixture": "benchmarks/results/viewer-2026-08-18T10-55-29.724Z/viewer-grid-100000x12.csv",
+    "fixtureSha256": "ec6520869edff64e6c8499aaf3f3653d84bab6f877480d716588ba8a9d8e7a73",
+    "sheet": "viewer-grid-100000x12",
+    "rows": 100001,
+    "columns": 12,
+    "visibleCells": 1200012,
+    "viewport": {
+      "width": 1280,
+      "height": 800,
+      "deviceScaleFactor": 1
+    },
+    "viewers": "native",
+    "meaning": "End-to-end local file load through first useful grid frame. DOM runs reuse a resident Chromium host; native cold runs launch a process and warm runs reopen in one retained process.",
+    "metricDefinitions": {
+      "dom.elapsedMs": "Harness wall clock: wolfxl subprocess parse, host postMessage, viewer render, last expected cell attached, two animation frames.",
+      "dom.backendMs": "Portion of dom.elapsedMs spent in the wolfxl CLI subprocess producing the preview payload.",
+      "dom.memoryBytes": "Resident set size of the Chromium browser process tree at sample time.",
+      "dom.heapBytes": "Quantized performance.memory.usedJSHeapSize inside the viewer iframe.",
+      "native.cold.elapsedMs": "Harness wall clock from spawn() to the viewer's first composited frame event, including exec and dyld.",
+      "native.cold.processMs": "In-process interval from viewer start to the same first frame, excluding exec and dyld.",
+      "native.warm.elapsedMs": "In-process interval covering workbook reparse plus a synchronous Window::draw (layout, text shaping, glyph rasterization, scene build). GPU present is excluded because macOS suspends the display link for occluded windows.",
+      "native.memoryBytes": "Resident set size of the viewer process tree once all expected frame events were observed."
+    }
+  },
+  "metrics": {
+    "native": {
+      "cold": {
+        "count": 3,
+        "elapsedMs": {
+          "median": 291.01654199999996,
+          "p95": 309.0037920000001
+        },
+        "processMs": {
+          "median": 279.28999999999996,
+          "p95": 298.813334
+        },
+        "memoryBytes": {
+          "median": 287735808,
+          "p95": 288784384
+        }
+      },
+      "warm": {
+        "count": 3,
+        "elapsedMs": {
+          "median": 88.117,
+          "p95": 108.250666
+        },
+        "memoryBytes": {
+          "median": 409157632,
+          "p95": 409157632
+        }
+      }
+    }
+  },
+  "claimWording": "Candidate product-path comparison only. DOM and native runtime boundaries differ: dom.elapsedMs includes compositor frames while native.warm.elapsedMs stops at scene build, and DOM parsing crosses a subprocess boundary the native viewer does not pay. Report absolutes and ratios with those caveats."
+}

@@ -15,22 +15,25 @@ counts in `summary.json`; `manifest.json` records the fixture hash so a
 regenerated file can be verified against the original.
 
 Regenerate a run with `npm run benchmark:viewer` from `mcp-app/`. A run refuses
-to measure a build artifact older than its source tree, and `manifest.json`
-records both the commit and a recursive content hash per side, so a run made
-from an uncommitted tree is still pinned to exact source bytes. Compare
-`source.*.componentSha256` across runs to confirm two measurements exercised the
-same code.
+to measure a build artifact older than its source tree. For the standalone
+viewer, it also requires `wolfxl-view --version` to embed the same clean Git
+commit recorded in `source.native.commit`. `manifest.json` records source
+commits, recursive component hashes, binary hashes, and the native version.
+Compare all four fields before treating two runs as the same build.
 
 ## Runs
 
 | Run | Scenario | Recorded commits | Notes |
 |-----|----------|------------------|-------|
-| `viewer-2026-08-18T02-03-37.062Z` | matched, 501x120 | `32c9e68` / `8d105aa` | Measured before the feature commits existed, so the commit fields name the bases. |
-| `viewer-2026-08-18T02-04-27.339Z` | native only, 100001x12 | `8d105aa` | Same. |
-| `viewer-2026-08-18T02-11-51.518Z` | matched, 501x120 | `1df714c` / `9a8d771` | Same scenario re-measured after the sources were committed. |
-| `viewer-2026-08-18T02-12-38.732Z` | native only, 100001x12 | `9a8d771` | Same. |
+| `viewer-2026-08-18T02-03-37.062Z` | matched, 501x120 | `32c9e68` / `8d105aa` | Commercial-workspace prototype measured before its feature commits existed. |
+| `viewer-2026-08-18T02-04-27.339Z` | native only, 100001x12 | `8d105aa` | Commercial-workspace prototype. |
+| `viewer-2026-08-18T02-11-51.518Z` | matched, 501x120 | `1df714c` / `9a8d771` | Commercial-workspace prototype re-measured after commit. |
+| `viewer-2026-08-18T02-12-38.732Z` | native only, 100001x12 | `9a8d771` | Commercial-workspace prototype re-measured after commit. |
+| `viewer-2026-08-18T10-53-35.209Z` | matched, 501x120 | `a513311` / `7586e57` | Standalone OSS viewer; embedded native commit verified. |
+| `viewer-2026-08-18T10-54-38.743Z` | matched, 501x120 | `a513311` / `7586e57` | Same source and binary hashes; second run behind the quoted range. |
+| `viewer-2026-08-18T10-55-29.724Z` | native only, 100001x12 | `7586e57` | Standalone OSS scale run; embedded native commit verified. |
 
-All four runs carry identical `componentSha256` values (`564ebcd2…` for the DOM
-side, `e4c6ccd0…` for the native side), so every run measured the same source
-bytes and the pairs are directly comparable. The earlier pair is kept because it
-is the second sample behind the run-to-run band quoted in the parent document.
+The first four records are retained as historical prototype evidence but do not
+support claims about the OSS release. Current claims use only the final three
+runs. Their manifests record native version `0.1.0+7586e5792f06`, binary SHA-256
+`d1c3aebb…`, and component SHA-256 `2aa0891f…`.

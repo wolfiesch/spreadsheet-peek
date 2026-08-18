@@ -133,16 +133,17 @@ their commands are installed. Missing optional tools are skipped.
 
 ## Native GPU viewer vs DOM viewer
 
-This compares the shipped MCP webview grid (Chromium + DOM `<table>`) against a
-native GPUI viewer (`wolfxl-view`, in the `wolfxl` workspace) on the same
-generated CSV fixture, the same measured boundary, and the same machine. Both
-sides measure end-to-end local file load through the first useful grid frame.
+This compares the shipped MCP webview grid (Chromium + DOM `<table>`) against
+the standalone MIT-licensed GPUI viewer
+([`wolfxl-view`](https://github.com/SynthGL/wolfxl-view)) on the same generated
+CSV fixture, measured boundary, and machine. Both sides measure end-to-end local
+file load through the first useful grid frame.
 
 ```bash
 cd mcp-app
 npm run benchmark:viewer -- \
-  --native-bin /path/to/target/release/wolfxl-view \
-  --native-source-root /path/to/wolfxl-checkout \
+  --native-bin /path/to/wolfxl-view/target/release/wolfxl-view \
+  --native-source-root /path/to/wolfxl-view \
   --wolfxl-bin "$(command -v wolfxl)" \
   --rows 500 --columns 120 --cold-runs 3 --warm-runs 5 --warmups 2
 ```
@@ -155,47 +156,48 @@ the recorded row and column counts. The manifest records both source commits, a
 recursive source hash per side, built-artifact hashes and modes, the fixture
 hash, iteration counts, per-phase cache state, and machine identity. Recorded
 paths are repository-relative or `~`-relative, never absolute home paths. The
-run fails if a build artifact is older than its source tree.
+run fails if an artifact is older than its source tree or the native binary's
+embedded clean Git commit does not match the recorded source commit.
 
 Last measured: 2026-08-18 · 501 rows x 120 columns (60,120 cells) · viewport
 1280x800 · Apple M4 Pro, macOS 25.2.0 · evidence
-[`benchmarks/evidence/viewer-2026-08-18T02-11-51.518Z/`](evidence/viewer-2026-08-18T02-11-51.518Z)
-· sources `spreadsheet-peek 1df714c`, `wolfxl 9a8d771a`
+[`viewer-2026-08-18T10-54-38.743Z`](evidence/viewer-2026-08-18T10-54-38.743Z)
+· sources `spreadsheet-peek a513311`, `wolfxl-view 7586e57`
 
 | Viewer | Phase | Median ms | p95 ms | Process-tree RSS | Runs |
 |--------|-------|----------:|-------:|-----------------:|-----:|
-| DOM webview | cold | 2,618.5 | 2,870.2 | 1,168 MB | 3 |
-| DOM webview | warm | 3,710.3 | 5,046.0 | 2,140 MB | 5 |
-| Native GPUI | cold | 242.6 | 357.0 | 114 MB | 3 |
-| Native GPUI | warm | 13.7 | 14.7 | 139 MB | 5 |
+| DOM webview | cold | 2,925.5 | 2,931.5 | 1,168 MB | 3 |
+| DOM webview | warm | 4,604.4 | 5,692.1 | 1,389 MB | 5 |
+| Native GPUI | cold | 230.6 | 354.9 | 116 MB | 3 |
+| Native GPUI | warm | 13.8 | 14.5 | 137 MB | 5 |
 
-Ratios on this fixture: **10.8x faster cold**, **272x faster warm**, **10x less
-resident memory cold**. Parsing is not the differentiator - the `wolfxl`
-subprocess parse inside the DOM path takes 33-41 ms median, so nearly all of the
+Ratios on this run: **12.7x faster cold**, **334x faster warm**, and **10.0x
+less resident memory cold**. Parsing is not the differentiator: the `wolfxl`
+subprocess parse inside the DOM path takes 35-43 ms median, so nearly all of the
 DOM cost is host transfer, HTML construction, and layout of 60k cells.
 
-Run-to-run spread is real. The second committed matched run
-([`viewer-2026-08-18T02-03-37.062Z`](evidence/viewer-2026-08-18T02-03-37.062Z),
-same source hashes) measured 11.5x cold and 285x warm, so the supported band is
-**10.8-11.5x cold** and **272-285x warm** at 10-11x less resident memory. Treat
-the order of magnitude as the finding, not a single multiplier.
+Run-to-run spread is material. The preceding committed OSS run
+([`viewer-2026-08-18T10-53-35.209Z`](evidence/viewer-2026-08-18T10-53-35.209Z),
+same source and binary hashes) measured 17.3x cold and 453x warm. The observed
+band is therefore **12.7-17.3x cold** and **334-453x warm**, with 6.9-10.1x less
+resident memory cold. Treat the order of magnitude as the local finding, not a
+portable product-performance promise.
 
 Beyond the DOM cap, `--viewers native` skips the browser side and measures the
 native viewer alone with the same manifest and freshness checks:
 
 ```bash
 npm run benchmark:viewer -- --viewers native \
-  --native-bin /path/to/target/release/wolfxl-view \
-  --native-source-root /path/to/wolfxl-checkout \
+  --native-bin /path/to/wolfxl-view/target/release/wolfxl-view \
+  --native-source-root /path/to/wolfxl-view \
   --rows 100000 --columns 12 --cold-runs 3 --warm-runs 3 --warmups 1
 ```
 
 Native-only scale check, same binary, 100,001 rows x 12 columns (1.2M cells) ·
 evidence
-[`viewer-2026-08-18T02-12-38.732Z`](evidence/viewer-2026-08-18T02-12-38.732Z) and
-[`viewer-2026-08-18T02-04-27.339Z`](evidence/viewer-2026-08-18T02-04-27.339Z):
-cold 293.8-300.5 ms median wall clock (279-290 ms in-process) at 288 MB
-resident; warm reload 90.0-92.2 ms median at 407 MB resident. The DOM
+[`viewer-2026-08-18T10-55-29.724Z`](evidence/viewer-2026-08-18T10-55-29.724Z):
+cold 291.0 ms median wall clock (279 ms in-process, p95 309 ms) at 288 MB
+resident; warm reload 88.1 ms median (p95 108 ms) at 409 MB resident. The DOM
 path has no comparable number because `mcp-app/src/workbook.ts` caps previews at
 500 rows and 120 columns; that cap keeps the webview inside Chromium's memory
 budget, which is exactly the constraint the native viewer removes.
