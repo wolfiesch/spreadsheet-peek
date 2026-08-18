@@ -130,6 +130,13 @@ test("viewer hydrates requested workbook from host tool input and result", async
       assert.equal(call.arguments.maxRows, 2);
       assert.equal(call.arguments.maxColumns, 5);
 
+      await frame.locator("#open-native").click();
+      await assertText(frame.locator("#status"), /Opened the full workbook/);
+      const nativeCall = await lastToolCall(hostPage);
+      assert.equal(nativeCall.name, "open_native_workbook_viewer");
+      assert.equal(nativeCall.arguments.path, balancePreview.filePath);
+      assert.equal(nativeCall.arguments.sheet, "Balance Sheet");
+
       await frame.locator('td[data-row="2"][data-column="1"]').click();
       await frame.locator("#summarize").dispatchEvent("click");
       const context = await lastContextUpdate(hostPage);

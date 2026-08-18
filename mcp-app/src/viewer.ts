@@ -223,6 +223,16 @@ function render(focusSearch = false, searchCursor?: number) {
               <span class="full-label">Copy range</span>
               <span class="short-label">Copy</span>
             </button>
+            <button
+              id="open-native"
+              class="action secondary"
+              aria-label="Open full workbook in the native GPU viewer"
+              title="${hostConnected ? "Browse every row in the native GPU viewer" : "Connect to an MCP host to open the native viewer"}"
+              ${hostConnected ? "" : "disabled"}
+            >
+              <span class="full-label">Open native</span>
+              <span class="short-label">Native</span>
+            </button>
           </div>
         </header>
 
@@ -307,6 +317,9 @@ function bindEvents() {
   root.querySelector<HTMLButtonElement>("#copy-range")?.addEventListener("click", () => {
     void copySelectedRange();
   });
+  root.querySelector<HTMLButtonElement>("#open-native")?.addEventListener("click", () => {
+    void openNativeViewer();
+  });
   root.querySelectorAll<HTMLTableCellElement>("td[data-row][data-column]").forEach((cell) => {
     cell.addEventListener("pointerdown", () => {
       const coords = cellCoords(cell);
@@ -372,6 +385,30 @@ async function copySelectedRange() {
   if (!selection) return;
   const copied = await writeClipboard(cellsToTsv(selectedCells()));
   setStatus(copied ? "Selected range copied as TSV." : "Clipboard unavailable.");
+}
+
+async function openNativeViewer() {
+  if (!hostApp || !hostConnected) {
+    setStatus("Connect to an MCP host to open the native viewer.");
+    return;
+  }
+  setStatus("Opening the native GPU viewer…");
+  try {
+    const result = await hostApp.callServerTool({
+      name: "open_native_workbook_viewer",
+      arguments: {
+        path: preview.filePath,
+        sheet: preview.activeSheet,
+      },
+    });
+    setStatus(
+      result.isError
+        ? firstTextContent(result.content) ?? "Unable to open the native viewer."
+        : "Opened the full workbook in the native GPU viewer.",
+    );
+  } catch (error) {
+    setStatus(error instanceof Error ? error.message : String(error));
+  }
 }
 
 async function writeClipboard(text: string) {

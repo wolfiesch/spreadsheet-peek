@@ -131,6 +131,89 @@ warmups:
 Optional timing rows for MarkItDown and `agent-xlsx` are included only when
 their commands are installed. Missing optional tools are skipped.
 
+## Native GPU viewer vs DOM viewer
+
+This compares the shipped MCP webview grid (Chromium + DOM `<table>`) against a
+native GPUI viewer (`wolfxl-view`, in the `wolfxl` workspace) on the same
+generated CSV fixture, the same measured boundary, and the same machine. Both
+sides measure end-to-end local file load through the first useful grid frame.
+
+```bash
+cd mcp-app
+npm run benchmark:viewer -- \
+  --native-bin /path/to/target/release/wolfxl-view \
+  --native-source-root /path/to/wolfxl-checkout \
+  --wolfxl-bin "$(command -v wolfxl)" \
+  --rows 500 --columns 120 --cold-runs 3 --warm-runs 5 --warmups 2
+```
+
+`scripts/benchmark-viewers.ts` writes `raw.json`, `summary.json`, and
+`manifest.json` under `benchmarks/evidence/viewer-<runId>/`, which is committed,
+and puts the generated CSV fixture under the ignored
+`benchmarks/results/viewer-<runId>/` because it is bulky and reproducible from
+the recorded row and column counts. The manifest records both source commits, a
+recursive source hash per side, built-artifact hashes and modes, the fixture
+hash, iteration counts, per-phase cache state, and machine identity. Recorded
+paths are repository-relative or `~`-relative, never absolute home paths. The
+run fails if a build artifact is older than its source tree.
+
+Last measured: 2026-08-18 · 501 rows x 120 columns (60,120 cells) · viewport
+1280x800 · Apple M4 Pro, macOS 25.2.0 · evidence
+[`benchmarks/evidence/viewer-2026-08-18T02-03-37.062Z/`](evidence/viewer-2026-08-18T02-03-37.062Z)
+
+| Viewer | Phase | Median ms | p95 ms | Process-tree RSS | Runs |
+|--------|-------|----------:|-------:|-----------------:|-----:|
+| DOM webview | cold | 2,872.2 | 3,677.5 | 1,217 MB | 3 |
+| DOM webview | warm | 3,858.3 | 4,549.2 | 1,836 MB | 5 |
+| Native GPUI | cold | 249.3 | 317.8 | 115 MB | 3 |
+| Native GPUI | warm | 13.6 | 14.4 | 139 MB | 5 |
+
+Ratios on this fixture: **11.5x faster cold**, **285x faster warm**, **11x less
+resident memory cold**. Parsing is not the differentiator - the `wolfxl`
+subprocess parse inside the DOM path takes 37-55 ms median, so nearly all of the
+DOM cost is host transfer, HTML construction, and layout of 60k cells.
+
+Beyond the DOM cap, `--viewers native` skips the browser side and measures the
+native viewer alone with the same manifest and freshness checks:
+
+```bash
+npm run benchmark:viewer -- --viewers native \
+  --native-bin /path/to/target/release/wolfxl-view \
+  --native-source-root /path/to/wolfxl-checkout \
+  --rows 100000 --columns 12 --cold-runs 3 --warm-runs 3 --warmups 1
+```
+
+Native-only scale check, same binary, 100,001 rows x 12 columns (1.2M cells) ·
+evidence
+[`benchmarks/evidence/viewer-2026-08-18T02-04-27.339Z/`](evidence/viewer-2026-08-18T02-04-27.339Z):
+cold 300.5 ms median wall clock (290 ms in-process, p95 306 ms) at 288 MB
+resident; warm reload 90.0 ms median (p95 111 ms) at 407 MB resident. The DOM
+path has no comparable number because `mcp-app/src/workbook.ts` caps previews at
+500 rows and 120 columns; that cap keeps the webview inside Chromium's memory
+budget, which is exactly the constraint the native viewer removes.
+
+**Boundaries and caveats**:
+
+- The two runtimes are not instrument-identical. `dom.elapsedMs` spans preview
+  load through two animation frames after the grid renders, so it includes
+  compositor frames and a subprocess parse boundary. `native.elapsedMs` (cold)
+  is process spawn through first composited frame, including `exec` and dyld;
+  `native.processMs` excludes them. Report absolutes and ratios with that
+  caveat, not as a single-instrument comparison.
+- Native warm samples reload the workbook and rebuild the scene through
+  `Window::draw`. They do not include a GPU present: macOS stops the window's
+  display link while the window is occluded, so warm numbers cover reparse,
+  layout, shaping, glyph rasterization, and scene build.
+- Memory is process-tree RSS on both sides (Chromium browser process plus its
+  renderer and GPU children; the native viewer plus its `script` wrapper). The
+  DOM run also records `heapBytes` from `performance.memory`, which Chromium
+  quantizes.
+- Cold and warm cache states are kept separate. DOM cold uses a new page and
+  iframe in a retained Chromium host with OS cache uncontrolled; native cold
+  starts a new process per sample. Neither side clears the OS file cache.
+- Single machine, single run. Treat this as local evidence for a design
+  decision, not a portable performance promise.
+
 ## Results
 
 Last measured: 2026-05-30 · wolfxl-cli 0.9.0 · tiktoken `cl100k_base`

@@ -1,0 +1,64 @@
+{
+  "runId": "2026-08-18T02-03-37.062Z",
+  "source": {
+    "dom": {
+      "commit": "32c9e6800afc27bdda93adcd9763c6e184356f8b",
+      "componentSha256": "564ebcd2fcdb3ba0eea5150c80021c38abd5db41ffcf3b87c8dc6e8ffb208a71"
+    },
+    "native": {
+      "commit": "8d105aac9d99a05ad39e76427f583fb727f02531",
+      "componentSha256": "e4c6ccd0cca017c61ce8b1caa241ed224be0aeae7a248a700dd2c02255362129",
+      "root": "~/Projects/wolfxl-gpui-viewer-worktree"
+    }
+  },
+  "built": {
+    "dom": {
+      "path": "mcp-app/dist/viewer/index.html",
+      "sha256": "24e98bebfb3dbc82eeef2df8c3be568a0dca0daed4491ec95fee7c78b81dc663",
+      "mode": "production"
+    },
+    "native": {
+      "path": "~/.cache/cargo-target/release/wolfxl-view",
+      "sha256": "45456fd019db253ba0b095a4cd86fdbe3971c688d4f90d0e8e3ce23042f0aeff",
+      "mode": "release"
+    }
+  },
+  "fixture": {
+    "path": "benchmarks/results/viewer-2026-08-18T02-03-37.062Z/viewer-grid-500x120.csv",
+    "sha256": "9bb5b6172e8cadf2269845955fc546334c3a2e2d5012c578b95e57b23cc6027d",
+    "regenerable": true
+  },
+  "iterations": {
+    "measuredCold": 3,
+    "discardedWarmups": 2,
+    "measuredWarm": 5
+  },
+  "timeout": {
+    "perRunMs": 60000,
+    "overallMs": 840000
+  },
+  "buildReuse": {
+    "reused": true,
+    "mechanism": "Benchmark consumes prebuilt artifacts after source-mtime freshness checks and records artifact hashes."
+  },
+  "cacheState": {
+    "domCold": "New page and iframe in a retained Chromium process; OS file cache uncontrolled.",
+    "domWarm": "Same page, iframe, browser process, and OS cache retained; workbook subprocesses rerun.",
+    "nativeCold": "New native process per sample; OS file cache uncontrolled.",
+    "nativeWarm": "Same native process retained; workbook reopened and the scene rebuilt via Window::draw; OS cache warm."
+  },
+  "machine": {
+    "platform": "darwin",
+    "release": "25.2.0",
+    "cpu": "Apple M4 Pro",
+    "logicalCpuCount": 14,
+    "totalMemoryBytes": 25769803776,
+    "freeMemoryBytesAtStart": 1596751872,
+    "node": "v26.7.0"
+  },
+  "artifactPaths": {
+    "manifest": "benchmarks/evidence/viewer-2026-08-18T02-03-37.062Z/manifest.json",
+    "raw": "benchmarks/evidence/viewer-2026-08-18T02-03-37.062Z/raw.json",
+    "summary": "benchmarks/evidence/viewer-2026-08-18T02-03-37.062Z/summary.json"
+  }
+}

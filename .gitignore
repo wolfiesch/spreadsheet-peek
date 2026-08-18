@@ -13,6 +13,7 @@ mcp-app/node_modules/
 mcp-app/.vite/
 mcp-app/dist/*.mcpb
 mcp-app/screenshots/
+benchmarks/results/
 
 # macOS
 .DS_Store

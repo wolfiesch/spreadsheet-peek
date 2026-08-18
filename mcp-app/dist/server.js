@@ -7,7 +7,7 @@ var __export = (target, all) => {
 
 // src/server.ts
 import { readFile } from "node:fs/promises";
-import { dirname, join as join2 } from "node:path";
+import { dirname as dirname2, join as join3 } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // node_modules/@modelcontextprotocol/server/dist/chunk-Br0eD_fh.mjs
@@ -3116,7 +3116,7 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
             })));
           }
         }
-        
+
         if (${id}.value === undefined) {
           if (${k} in input) {
             newResult[${k}] = undefined;
@@ -3124,7 +3124,7 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
         } else {
           newResult[${k}] = ${id}.value;
         }
-        
+
       `);
       } else {
         doc.write(`
@@ -3134,7 +3134,7 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
             path: iss.path ? [${k}, ...iss.path] : [${k}]
           })));
         }
-        
+
         if (${id}.value === undefined) {
           if (${k} in input) {
             newResult[${k}] = undefined;
@@ -3142,7 +3142,7 @@ var $ZodObjectJIT = /* @__PURE__ */ $constructor("$ZodObjectJIT", (inst, def) =>
         } else {
           newResult[${k}] = ${id}.value;
         }
-        
+
       `);
       }
     }
@@ -19721,9 +19721,9 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       const rhs = this.rhs === void 0 ? "" : ` = ${this.rhs}`;
       return `${varKind} ${this.name}${rhs};` + _n;
     }
-    optimizeNames(names, constants2) {
+    optimizeNames(names, constants3) {
       if (!names[this.name.str]) return;
-      if (this.rhs) this.rhs = optimizeExpr(this.rhs, names, constants2);
+      if (this.rhs) this.rhs = optimizeExpr(this.rhs, names, constants3);
       return this;
     }
     get names() {
@@ -19740,9 +19740,9 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     render({ _n }) {
       return `${this.lhs} = ${this.rhs};` + _n;
     }
-    optimizeNames(names, constants2) {
+    optimizeNames(names, constants3) {
       if (this.lhs instanceof code_1.Name && !names[this.lhs.str] && !this.sideEffects) return;
-      this.rhs = optimizeExpr(this.rhs, names, constants2);
+      this.rhs = optimizeExpr(this.rhs, names, constants3);
       return this;
     }
     get names() {
@@ -19801,8 +19801,8 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     optimizeNodes() {
       return `${this.code}` ? this : void 0;
     }
-    optimizeNames(names, constants2) {
-      this.code = optimizeExpr(this.code, names, constants2);
+    optimizeNames(names, constants3) {
+      this.code = optimizeExpr(this.code, names, constants3);
       return this;
     }
     get names() {
@@ -19828,12 +19828,12 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       }
       return nodes.length > 0 ? this : void 0;
     }
-    optimizeNames(names, constants2) {
+    optimizeNames(names, constants3) {
       const { nodes } = this;
       let i = nodes.length;
       while (i--) {
         const n = nodes[i];
-        if (n.optimizeNames(names, constants2)) continue;
+        if (n.optimizeNames(names, constants3)) continue;
         subtractNames(names, n.names);
         nodes.splice(i, 1);
       }
@@ -19880,11 +19880,11 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       if (cond === false || !this.nodes.length) return void 0;
       return this;
     }
-    optimizeNames(names, constants2) {
+    optimizeNames(names, constants3) {
       var _a2;
-      this.else = (_a2 = this.else) === null || _a2 === void 0 ? void 0 : _a2.optimizeNames(names, constants2);
-      if (!(super.optimizeNames(names, constants2) || this.else)) return;
-      this.condition = optimizeExpr(this.condition, names, constants2);
+      this.else = (_a2 = this.else) === null || _a2 === void 0 ? void 0 : _a2.optimizeNames(names, constants3);
+      if (!(super.optimizeNames(names, constants3) || this.else)) return;
+      this.condition = optimizeExpr(this.condition, names, constants3);
       return this;
     }
     get names() {
@@ -19906,9 +19906,9 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     render(opts) {
       return `for(${this.iteration})` + super.render(opts);
     }
-    optimizeNames(names, constants2) {
-      if (!super.optimizeNames(names, constants2)) return;
-      this.iteration = optimizeExpr(this.iteration, names, constants2);
+    optimizeNames(names, constants3) {
+      if (!super.optimizeNames(names, constants3)) return;
+      this.iteration = optimizeExpr(this.iteration, names, constants3);
       return this;
     }
     get names() {
@@ -19943,9 +19943,9 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
     render(opts) {
       return `for(${this.varKind} ${this.name} ${this.loop} ${this.iterable})` + super.render(opts);
     }
-    optimizeNames(names, constants2) {
-      if (!super.optimizeNames(names, constants2)) return;
-      this.iterable = optimizeExpr(this.iterable, names, constants2);
+    optimizeNames(names, constants3) {
+      if (!super.optimizeNames(names, constants3)) return;
+      this.iterable = optimizeExpr(this.iterable, names, constants3);
       return this;
     }
     get names() {
@@ -19984,11 +19984,11 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       (_b = this.finally) === null || _b === void 0 || _b.optimizeNodes();
       return this;
     }
-    optimizeNames(names, constants2) {
+    optimizeNames(names, constants3) {
       var _a2, _b;
-      super.optimizeNames(names, constants2);
-      (_a2 = this.catch) === null || _a2 === void 0 || _a2.optimizeNames(names, constants2);
-      (_b = this.finally) === null || _b === void 0 || _b.optimizeNames(names, constants2);
+      super.optimizeNames(names, constants3);
+      (_a2 = this.catch) === null || _a2 === void 0 || _a2.optimizeNames(names, constants3);
+      (_b = this.finally) === null || _b === void 0 || _b.optimizeNames(names, constants3);
       return this;
     }
     get names() {
@@ -20237,7 +20237,7 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
   function addExprNames(names, from) {
     return from instanceof code_1._CodeOrName ? addNames(names, from.names) : names;
   }
-  function optimizeExpr(expr, names, constants2) {
+  function optimizeExpr(expr, names, constants3) {
     if (expr instanceof code_1.Name) return replaceName(expr);
     if (!canOptimize(expr)) return expr;
     return new code_1._Code(expr._items.reduce((items, c) => {
@@ -20247,13 +20247,13 @@ var require_codegen = /* @__PURE__ */ __commonJSMin(((exports) => {
       return items;
     }, []));
     function replaceName(n) {
-      const c = constants2[n.str];
+      const c = constants3[n.str];
       if (c === void 0 || names[n.str] !== 1) return n;
       delete names[n.str];
       return c;
     }
     function canOptimize(e) {
-      return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names[c.str] === 1 && constants2[c.str] !== void 0);
+      return e instanceof code_1._Code && e._items.some((c) => c instanceof code_1.Name && names[c.str] === 1 && constants3[c.str] !== void 0);
     }
   }
   function subtractNames(names, from) {
@@ -27774,6 +27774,13 @@ var StdioServerTransport = class {
   }
 };
 
+// src/nativeViewer.ts
+import { spawn } from "node:child_process";
+import { constants as constants2 } from "node:fs";
+import { access as access2 } from "node:fs/promises";
+import { homedir as homedir2 } from "node:os";
+import { dirname, join as join2 } from "node:path";
+
 // src/workbook.ts
 import { execFile } from "node:child_process";
 import { constants } from "node:fs";
@@ -28102,6 +28109,71 @@ function powerShellQuote(value) {
   return `'${value.replaceAll("'", "''")}'`;
 }
 
+// src/nativeViewer.ts
+async function openNativeWorkbookViewer(options) {
+  const filePath = await resolveWorkbookPath(options.path);
+  const viewerBin = options.nativeViewerBin ?? await resolveNativeViewerBinary();
+  const args = [filePath];
+  if (options.sheet?.trim()) {
+    args.push("--sheet", options.sheet.trim());
+  }
+  await new Promise((resolve2, reject) => {
+    const child = spawn(viewerBin, args, {
+      detached: true,
+      stdio: "ignore"
+    });
+    child.once("spawn", () => {
+      child.unref();
+      resolve2();
+    });
+    child.once("error", (error48) => {
+      reject(
+        new Error(
+          `failed to launch native workbook viewer ${viewerBin}: ${error48 instanceof Error ? error48.message : String(error48)}`
+        )
+      );
+    });
+  });
+  return { filePath, viewerBin };
+}
+async function resolveNativeViewerBinary() {
+  const configured = process.env.SPREADSHEET_PEEK_WOLFXL_VIEW_BIN ?? process.env.WOLFXL_VIEW_BIN;
+  if (configured?.trim()) {
+    return configured.trim();
+  }
+  const executable = process.platform === "win32" ? "wolfxl-view.exe" : "wolfxl-view";
+  const candidates = /* @__PURE__ */ new Set();
+  const home = homedir2();
+  if (home) {
+    candidates.add(join2(home, ".cargo", "bin", executable));
+  }
+  const wolfxlBin = await resolveWolfxlBinary();
+  if (wolfxlBin.includes("/") || wolfxlBin.includes("\\")) {
+    candidates.add(join2(dirname(wolfxlBin), executable));
+  }
+  if (process.platform === "darwin") {
+    candidates.add(join2("/opt/homebrew/bin", executable));
+    candidates.add(join2("/usr/local/bin", executable));
+  } else if (process.platform !== "win32") {
+    candidates.add(join2("/usr/local/bin", executable));
+    candidates.add(join2("/usr/bin", executable));
+  }
+  for (const candidate of candidates) {
+    if (await canExecute2(candidate)) {
+      return candidate;
+    }
+  }
+  return executable;
+}
+async function canExecute2(path) {
+  try {
+    await access2(path, constants2.X_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // package.json
 var package_default = {
   name: "@wolfie-tools/spreadsheet-peek-mcp",
@@ -28119,6 +28191,7 @@ var package_default = {
     "clean:dist-whitespace": "node scripts/strip-dist-whitespace.mjs",
     dev: "vite --host 127.0.0.1",
     test: "node --test --import tsx test/*.test.ts",
+    "benchmark:viewer": "node --import tsx scripts/benchmark-viewers.ts",
     "pack:mcpb": "npm run build && mcpb validate manifest.json && mcpb pack . dist/spreadsheet-peek.mcpb"
   },
   dependencies: {
@@ -28153,8 +28226,8 @@ var APP_VERSION = package_default.version;
 var APP_URI = "ui://spreadsheet-peek/viewer/index.html";
 var RESOURCE_MIME_TYPE = "text/html;profile=mcp-app";
 var __filename = fileURLToPath(import.meta.url);
-var __dirname = dirname(__filename);
-var viewerHtmlPath = join2(__dirname, "viewer", "index.html");
+var __dirname = dirname2(__filename);
+var viewerHtmlPath = join3(__dirname, "viewer", "index.html");
 var previewInputSchema = {
   path: external_exports.string().describe("Absolute path to a local spreadsheet, Excel workbook, CSV, TSV, ODS, or delimited table file."),
   sheet: external_exports.string().optional().describe("Optional workbook sheet name, such as P&L. Defaults to the first sheet."),
@@ -28259,6 +28332,51 @@ server.registerTool(
         }
       ]
     };
+  }
+);
+server.registerTool(
+  "open_native_workbook_viewer",
+  {
+    title: "Open Native Workbook Viewer",
+    description: "Open a local spreadsheet in the WolfXL native GPU-accelerated viewer. Use this for full-row browsing beyond the inline viewer's bounded preview.",
+    inputSchema: external_exports.object({
+      path: previewInputSchema.path,
+      sheet: previewInputSchema.sheet
+    }),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: false
+    },
+    _meta: {
+      ui: {
+        visibility: ["model", "app"]
+      }
+    }
+  },
+  async (args) => {
+    try {
+      const launch = await openNativeWorkbookViewer(args);
+      return {
+        content: [
+          {
+            type: "text",
+            text: `Opened ${displayFileName(launch.filePath)} in the WolfXL native viewer.`
+          }
+        ]
+      };
+    } catch (error48) {
+      return {
+        isError: true,
+        content: [
+          {
+            type: "text",
+            text: error48 instanceof Error ? error48.message : String(error48)
+          }
+        ]
+      };
+    }
   }
 );
 function displayFileName(path) {

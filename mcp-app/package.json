@@ -14,6 +14,7 @@
     "clean:dist-whitespace": "node scripts/strip-dist-whitespace.mjs",
     "dev": "vite --host 127.0.0.1",
     "test": "node --test --import tsx test/*.test.ts",
+    "benchmark:viewer": "node --import tsx scripts/benchmark-viewers.ts",
     "pack:mcpb": "npm run build && mcpb validate manifest.json && mcpb pack . dist/spreadsheet-peek.mcpb"
   },
   "dependencies": {

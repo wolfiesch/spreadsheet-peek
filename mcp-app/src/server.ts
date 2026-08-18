@@ -6,6 +6,7 @@ import { McpServer, type CallToolResult } from "@modelcontextprotocol/server";
 import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import { z } from "zod/v4";
 
+import { openNativeWorkbookViewer } from "./nativeViewer.js";
 import { loadWorkbookPreview, selectionToTsv } from "./workbook.js";
 import { APP_VERSION } from "./version.js";
 
@@ -127,6 +128,53 @@ server.registerTool(
         },
       ],
     };
+  },
+);
+
+server.registerTool(
+  "open_native_workbook_viewer",
+  {
+    title: "Open Native Workbook Viewer",
+    description:
+      "Open a local spreadsheet in the WolfXL native GPU-accelerated viewer. Use this for full-row browsing beyond the inline viewer's bounded preview.",
+    inputSchema: z.object({
+      path: previewInputSchema.path,
+      sheet: previewInputSchema.sheet,
+    }),
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: false,
+    },
+    _meta: {
+      ui: {
+        visibility: ["model", "app"],
+      },
+    },
+  },
+  async (args) => {
+    try {
+      const launch = await openNativeWorkbookViewer(args);
+      return {
+        content: [
+          {
+            type: "text" as const,
+            text: `Opened ${displayFileName(launch.filePath)} in the WolfXL native viewer.`,
+          },
+        ],
+      };
+    } catch (error) {
+      return {
+        isError: true,
+        content: [
+          {
+            type: "text" as const,
+            text: error instanceof Error ? error.message : String(error),
+          },
+        ],
+      };
+    }
   },
 );
 
