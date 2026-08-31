@@ -53,7 +53,8 @@ npm run pack:mcpb
 - Install the published CLI, then run the installer targets from the repo root:
 
 ```bash
-cargo install wolfxl-cli --version 0.9.0 --force
+cargo install wolfxl-cli --git https://github.com/SynthGL/wolfxl-community.git \
+  --rev a8f4856574491b9044f925ead6596c0b3d69e456 --locked --force
 sh install.sh --help
 sh install.sh --target skill-only --output /tmp/spreadsheet-peek/SKILL.md
 sh install.sh --target codex --output /tmp/spreadsheet-peek/AGENTS-snippet.md

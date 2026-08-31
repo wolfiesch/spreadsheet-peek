@@ -17,7 +17,9 @@ REPO="wolfiesch/spreadsheet-peek"
 BRANCH="master"
 RAW_URL="https://raw.githubusercontent.com/${REPO}/${BRANCH}"
 SKILL_DIR="${HOME}/.claude/skills/spreadsheet-peek"
-MIN_WOLFXL_VERSION="0.9.0"
+MIN_WOLFXL_VERSION="0.10.0"
+WOLFXL_INSTALL_REPOSITORY="https://github.com/SynthGL/wolfxl-community.git"
+WOLFXL_INSTALL_REV="a8f4856574491b9044f925ead6596c0b3d69e456"
 TARGET="claude"
 OUTPUT=""
 
@@ -112,7 +114,7 @@ wolfxl_compatibility() {
         return 0
     fi
 
-    if [ "${wolfxl_minor}" -lt 9 ]; then
+    if [ "${wolfxl_minor}" -lt 10 ]; then
         printf 'false\n'
         return 0
     fi
@@ -135,8 +137,10 @@ install_wolfxl() {
         fi
 
         if command -v cargo >/dev/null 2>&1; then
-            say "Installing wolfxl-cli via cargo (this takes a few minutes)..."
-            cargo install --force wolfxl-cli
+            say "Installing reviewed wolfxl-cli ${MIN_WOLFXL_VERSION} source via cargo (this takes a few minutes)..."
+            cargo install --force --locked wolfxl-cli \
+                --git "${WOLFXL_INSTALL_REPOSITORY}" \
+                --rev "${WOLFXL_INSTALL_REV}"
         else
             die "need cargo to install wolfxl-cli.
   - macOS:   brew install rust   (or install rustup from https://rustup.rs)
