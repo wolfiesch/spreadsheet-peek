@@ -43,10 +43,12 @@ The bundle exposes two tools:
 - `preview_workbook` returns a bounded structured preview plus readable text fallback output.
 - `open_workbook_viewer` opens the MCP App grid with sheet tabs, sticky headers, search, range selection, and a selected-range handoff to the model.
 
-Prerequisite: `wolfxl` must be on `PATH`:
+Prerequisite: `wolfxl-cli` 0.10 or newer must be on `PATH`. Until 0.10 is
+published, install the reviewed Community commit used by the MCP App CI:
 
 ```bash
-cargo install wolfxl-cli --version 0.9.0 --force
+cargo install wolfxl-cli --git https://github.com/SynthGL/wolfxl-community.git \
+  --rev a8f4856574491b9044f925ead6596c0b3d69e456 --locked --force
 ```
 
 Use absolute file paths in Claude Desktop requests so the local server resolves the same file the conversation references. For manual smoke tests, ask naturally instead of instructing the model to call an exact tool:
@@ -67,7 +69,9 @@ The viewer should open on the requested sheet when the host supplies `sheet` in 
 
 Claude Code has two install paths: a **plugin** (recommended, one command, versioned, easy to uninstall) and a **skill-only** install (no plugin machinery, just a SKILL.md in the skills directory). Both end up with the skill active; pick whichever fits your setup.
 
-**Prerequisites (both paths):** `wolfxl-cli` on `PATH`. Install with `cargo install wolfxl-cli` (requires a Rust toolchain). Verify with `wolfxl --version`.
+**Prerequisites (both paths):** `wolfxl-cli` 0.10 or newer on `PATH` when the
+plugin starts the MCP preview server. The root `install.sh` installs the
+reviewed 0.10 source revision; verify with `wolfxl --version`.
 
 **Option A - Plugin install (recommended):**
 

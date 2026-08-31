@@ -142,7 +142,17 @@ npm run pack:mcpb
 open dist/spreadsheet-peek.mcpb
 ```
 
-Claude Desktop needs `wolfxl` installed; the server checks `SPREADSHEET_PEEK_WOLFXL_BIN`, `WOLFXL_BIN`, `~/.cargo/bin/wolfxl`, Homebrew paths, and then `PATH`. Install it with `cargo install wolfxl-cli`.
+Claude Desktop needs `wolfxl-cli` 0.10 or newer because the viewer applies row
+and column limits before JSON crosses the process boundary. Until 0.10 is
+published, install the reviewed Community commit used by CI:
+
+```bash
+cargo install wolfxl-cli --git https://github.com/SynthGL/wolfxl-community.git \
+  --rev a8f4856574491b9044f925ead6596c0b3d69e456 --locked --force
+```
+
+The server checks `SPREADSHEET_PEEK_WOLFXL_BIN`, `WOLFXL_BIN`,
+`~/.cargo/bin/wolfxl`, Homebrew paths, and then `PATH`.
 
 For manual Claude Desktop smoke tests, ask in natural language instead of asking Claude to call a specific tool name. Example: "Please preview `/absolute/path/to/sample-financials.xlsx`, sheet `P&L`, using Spreadsheet Peek if it is available, and keep the response brief." Direct "call `open_workbook_viewer` with these arguments" prompts can look like tool-injection instructions to the model before the extension is even invoked.
 

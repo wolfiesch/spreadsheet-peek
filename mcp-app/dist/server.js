@@ -30928,7 +30928,18 @@ async function loadWorkbookPreview(options) {
   const wolfxlBin = options.wolfxlBin ?? await resolveWolfxlBinary();
   const workbookMap = await readWorkbookMap(wolfxlBin, filePath);
   const activeSheet = selectSheet(workbookMap, options.sheet);
-  const peek = await readSheetJson(wolfxlBin, filePath, activeSheet.name);
+  const source = sourceWindow(options, {
+    rows: activeSheet.rows,
+    columns: activeSheet.cols
+  });
+  const peek = await readSheetJson(
+    wolfxlBin,
+    filePath,
+    activeSheet.name,
+    source.maxRows,
+    source.maxColumns
+  );
+  validateBoundedPeek(peek, source);
   return buildPreview(filePath, workbookMap, peek, options);
 }
 async function resolveWolfxlBinary() {
@@ -30984,16 +30995,56 @@ async function readWorkbookMap(wolfxlBin, filePath) {
   const stdout = await runWolfxl(wolfxlBin, ["map", filePath, "--format", "json"]);
   return parseJson(stdout, "wolfxl map");
 }
-async function readSheetJson(wolfxlBin, filePath, sheetName) {
+async function readSheetJson(wolfxlBin, filePath, sheetName, maxRows, maxColumns) {
   const stdout = await runWolfxl(wolfxlBin, [
     "peek",
     filePath,
     "--sheet",
     sheetName,
     "--export",
-    "json"
+    "json",
+    "--max-rows",
+    String(maxRows),
+    "--max-columns",
+    String(maxColumns)
   ]);
   return parseJson(stdout, "wolfxl peek --export json");
+}
+function sourceWindow(options, sheet) {
+  const maxRows = clampInteger(options.maxRows, DEFAULT_MAX_ROWS, 1, MAX_PREVIEW_ROWS);
+  const maxColumns = clampInteger(
+    options.maxColumns,
+    DEFAULT_MAX_COLUMNS,
+    1,
+    MAX_PREVIEW_COLUMNS
+  );
+  const bounds = parseRange(options.range, sheet.rows, sheet.columns);
+  const outputRowCount = maxRows + (bounds.rowStart === 0 ? 1 : 0);
+  const outputRowEnd = Math.min(bounds.rowEnd, bounds.rowStart + outputRowCount - 1);
+  const outputColumnEnd = Math.min(bounds.colEnd, bounds.colStart + maxColumns - 1);
+  const sourceRows = Math.max(1, outputRowEnd);
+  const sourceColumns = Math.max(1, outputColumnEnd + 1);
+  if (sourceRows > MAX_PREVIEW_ROWS || sourceColumns > MAX_PREVIEW_COLUMNS) {
+    throw new Error(
+      `range exceeds the safe source window (maximum row ${MAX_PREVIEW_ROWS + 1}, column ${columnName(MAX_PREVIEW_COLUMNS)})`
+    );
+  }
+  return { maxRows: sourceRows, maxColumns: sourceColumns };
+}
+function validateBoundedPeek(peek, source) {
+  if (!Array.isArray(peek.headers) || !Array.isArray(peek.data)) {
+    throw new Error("wolfxl peek returned an invalid bounded JSON shape");
+  }
+  if (peek.data.length > source.maxRows) {
+    throw new Error(
+      `wolfxl peek exceeded --max-rows ${source.maxRows}; refusing an unbounded response`
+    );
+  }
+  if (peek.headers.length > source.maxColumns || peek.data.some((row) => !Array.isArray(row) || row.length > source.maxColumns)) {
+    throw new Error(
+      `wolfxl peek exceeded --max-columns ${source.maxColumns}; refusing an unbounded response`
+    );
+  }
 }
 function buildPreview(filePath, workbookMap, peek, options) {
   const maxRows = clampInteger(options.maxRows, DEFAULT_MAX_ROWS, 1, MAX_PREVIEW_ROWS);
@@ -31004,7 +31055,7 @@ function buildPreview(filePath, workbookMap, peek, options) {
     MAX_PREVIEW_COLUMNS
   );
   const fullGrid = [peek.headers, ...peek.data];
-  const bounds = parseRange(options.range, fullGrid.length, peek.columns);
+  const bounds = parseRange(options.range, peek.rows + 1, peek.columns);
   const boundedRows = fullGrid.slice(bounds.rowStart, bounds.rowEnd + 1);
   const limitedRows = boundedRows.slice(0, maxRows + (bounds.rowStart === 0 ? 1 : 0));
   const rows = limitedRows.map((row, rowIdx) => {
@@ -31030,7 +31081,7 @@ function buildPreview(filePath, workbookMap, peek, options) {
     headers: sheet.headers ?? [],
     tables: tableNames(sheet.tables)
   }));
-  const truncatedRows = boundedRows.length > limitedRows.length;
+  const truncatedRows = bounds.rowEnd - bounds.rowStart + 1 > rows.length;
   const truncatedColumns = bounds.colEnd - bounds.colStart + 1 > shownColumns;
   const fileName = basename(filePath);
   const summary = [
@@ -31086,7 +31137,7 @@ async function runWolfxl(binary, args) {
   try {
     const result = await execFileAsync(binary, args, {
       timeout: 2e4,
-      maxBuffer: 25 * 1024 * 1024
+      maxBuffer: 8 * 1024 * 1024
     });
     return result.stdout;
   } catch (error48) {
@@ -31159,7 +31210,7 @@ function parseRange(input, rowCount, columnCount) {
       colEnd: Math.max(0, columnCount - 1)
     };
   }
-  const match = input.trim().match(/^([A-Za-z]+)(\d+)(?::([A-Za-z]+)(\d+))?$/);
+  const match = input.trim().match(/^([A-Za-z]+)([1-9]\d*)(?::([A-Za-z]+)([1-9]\d*))?$/);
   if (!match) {
     throw new Error(`range must look like A1:D20, got ${JSON.stringify(input)}`);
   }

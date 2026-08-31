@@ -6,11 +6,67 @@ import { homedir, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { loadWorkbookPreview, resolveWolfxlBinary, resolveWorkbookPath, selectionToTsv } from "../src/workbook.js";
+import {
+  loadWorkbookPreview,
+  resolveWolfxlBinary,
+  resolveWorkbookPath,
+  selectionToTsv,
+  sourceWindow,
+  validateBoundedPeek,
+} from "../src/workbook.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 describe("loadWorkbookPreview", () => {
+  it("derives a bounded source prefix for previews and ranges", () => {
+    const sheet = { rows: 1_000, columns: 200 };
+
+    assert.deepEqual(sourceWindow({ maxRows: 5, maxColumns: 4 }, sheet), {
+      maxRows: 5,
+      maxColumns: 4,
+    });
+    assert.deepEqual(
+      sourceWindow({ range: "C10:F20", maxRows: 3, maxColumns: 2 }, sheet),
+      { maxRows: 11, maxColumns: 4 },
+    );
+    assert.throws(
+      () => sourceWindow({ range: "A600:A601" }, sheet),
+      /safe source window/,
+    );
+    assert.throws(() => sourceWindow({ range: "ZZ1:ZZ2" }, sheet), /safe source window/);
+  });
+
+  it("fails closed when a CLI returns more JSON than requested", () => {
+    assert.throws(
+      () =>
+        validateBoundedPeek(
+          {
+            sheet: "Sheet1",
+            rows: 10,
+            columns: 2,
+            headers: ["A", "B"],
+            data: [[1, 2], [3, 4], [5, 6]],
+          },
+          { maxRows: 2, maxColumns: 2 },
+        ),
+      /refusing an unbounded response/,
+    );
+    assert.throws(
+      () =>
+        validateBoundedPeek(
+          {
+            sheet: "Sheet1",
+            rows: 1,
+            columns: 3,
+            headers: ["A", "B", "C"],
+            data: [[1, 2, 3]],
+          },
+          { maxRows: 1, maxColumns: 2 },
+        ),
+      /refusing an unbounded response/,
+    );
+  });
+
   it("loads a bounded preview from the sample workbook", async () => {
     const preview = await loadWorkbookPreview({
       path: join(root, "examples", "sample-financials.xlsx"),
@@ -42,7 +98,7 @@ describe("loadWorkbookPreview", () => {
     assert.equal(preview.rows[0][1].display, "2024-03-31");
   });
 
-  it("reads direct CSV previews through wolfxl 0.9+", async () => {
+  it("reads direct CSV previews through wolfxl 0.10+", async () => {
     const preview = await loadWorkbookPreview({
       path: join(root, "examples", "messy.csv"),
       maxRows: 2,

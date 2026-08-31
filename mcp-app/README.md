@@ -63,10 +63,15 @@ npm run pack:mcpb
 
 The bundle is written to `mcp-app/dist/spreadsheet-peek.mcpb`.
 
-The bundle expects `wolfxl` to be installed. It resolves the binary from `SPREADSHEET_PEEK_WOLFXL_BIN`, `WOLFXL_BIN`, `~/.cargo/bin/wolfxl`, common Homebrew paths, and then `PATH`:
+The bundle expects `wolfxl-cli` 0.10 or newer so row and column limits are
+applied before JSON crosses the process boundary. It resolves the binary from
+`SPREADSHEET_PEEK_WOLFXL_BIN`, `WOLFXL_BIN`, `~/.cargo/bin/wolfxl`, common
+Homebrew paths, and then `PATH`. Until 0.10 is published, install the reviewed
+public commit used by CI:
 
 ```bash
-cargo install wolfxl-cli --version 0.9.0 --force
+cargo install wolfxl-cli --git https://github.com/SynthGL/wolfxl-community.git \
+  --rev a8f4856574491b9044f925ead6596c0b3d69e456 --locked --force
 ```
 
 ## Plugin Development
